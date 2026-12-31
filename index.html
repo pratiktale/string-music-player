@@ -1,386 +1,877 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><link rel="icon" href="data:," /><title>Pluck · Air strings</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      background: #090a14;
-      color: white;
-      font: 14px system-ui;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-    header,
-    nav,
-    button,
-    footer {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    header {
-      padding: 20px 4%;
-      border-bottom: 1px solid #ffffff12;
-    }
-    strong {
-      font-size: 25px;
-      letter-spacing: -1px;
-      margin-right: auto;
-    }
-    button,
-    select {
-      font: 600 14px system-ui;
-      color: white;
-      background: transparent;
-      border: none;
-      padding: 12px 16px;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-    button:hover,
-    select:hover {
-      background: #ffffff18;
-    }
-    #camera,
-    .active {
-      background: #c4acff;
-      color: #19112e;
-    }
-    #camera:hover,
-    .active:hover {
-      background: #dacbff;
-    }
-    svg {
-      width: 19px;
-      height: 19px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    main {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      background: radial-gradient(ellipse at 50% 65%, #191536, transparent 72%);
-    }
-    canvas,
-    video {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-    }
-    video {
-      transform: scaleX(-1);
-      opacity: 0.38;
-    }
-    canvas {
-      cursor: crosshair;
-    }
-    p {
-      text-align: center;
-      color: #c2bfd7;
-      position: relative;
-      pointer-events: none;
-      margin: 0;
-      padding: 3vh 14px 0;
-    }
-    footer {
-      justify-content: center;
-      padding: 12px 0 4vh;
-      background: linear-gradient(#0e0c1e, #090a14);
-    }
-    nav {
-      background: #191927;
-      border: 1px solid #333346;
-      padding: 8px;
-      border-radius: 19px;
-      gap: 4px;
-      box-shadow: 0 10px 40px #0005;
-    }
-    i {
-      height: 25px;
-      width: 1px;
-      background: #ffffff24;
-      margin: 0 9px;
-    }
-    input {
-      accent-color: #baa3ff;
-      width: 95px;
-      margin-right: 12px;
-    }
-    option {
-      background: #191927;
-    }
-    dialog {
-      background: #191927;
-      color: white;
-      border: 1px solid #41415c;
-      border-radius: 20px;
-      max-width: min(400px, 90vw);
-      padding: 28px;
-      line-height: 1.7;
-    }
-    dialog::backdrop {
-      background: #000a;
-    }
-    h2 {
-      margin-top: 0;
-    }
-    @media (max-width: 670px) {
-      nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        width: 95%;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0b17" />
+    <link rel="icon" href="data:," />
+    <title>Pluck · Air strings</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :root {
+        color-scheme: dark;
+        --ink: #f6f4ff;
+        --violet: #cab3ff;
+        --line: #ffffff17;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        height: 100dvh;
+        background: #0b0b17;
+        color: var(--ink);
+        font:
+          15px system-ui,
+          sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+      header,
+      nav,
+      button,
+      footer,
+      .group,
+      .logo,
+      .badge,
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header {
+        padding: 0 4%;
+        height: 78px;
+        flex-shrink: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .logo {
+        font-size: 26px;
+        font-weight: 720;
+        letter-spacing: -1.25px;
+        margin-right: auto;
+      }
+      .logo svg {
+        width: 35px;
+        height: 35px;
+        stroke-width: 3.3;
+      }
+      svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
       }
       button,
       select {
-        padding: 10px;
-        font-size: 13px;
+        font: 600 14px system-ui;
+        color: inherit;
+        background: transparent;
+        border: none;
+        padding: 12px 15px;
+        border-radius: 12px;
+        cursor: pointer;
+        justify-content: center;
       }
-      input {
-        width: 64px;
+      button:disabled {
+        opacity: 0.38;
+        cursor: default;
       }
-      i {
-        display: none;
+      button:enabled:hover,
+      select:hover {
+        background-color: #ffffff12;
       }
-      header {
-        padding: 12px;
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #96eaff;
+        outline-offset: 3px;
       }
-      footer {
-        padding-bottom: 12px;
+      .primary,
+      button[aria-pressed="true"] {
+        background: var(--violet);
+        color: #1a0f31;
+      }
+      .primary:enabled:hover,
+      button[aria-pressed="true"]:hover {
+        background: #ddccff;
+      }
+      #camera.live {
+        background: #252437;
+        color: white;
+        border: 1px solid #ffffff25;
+      }
+      #help {
+        color: #dedbee;
+      }
+      main {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse at 50% 50%,
+          #211942 0%,
+          #121129 49%,
+          transparent 80%
+        );
+      }
+      #sky {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        width: 100%;
+        height: 100%;
+      }
+      #stage {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      video,
+      #board {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      video {
+        transform: scaleX(-1);
+        object-fit: fill;
+        background: #0d0c1a;
+        opacity: 0.81;
+      }
+      #board {
+        cursor: crosshair;
+      }
+      #intro {
+        position: relative;
+        text-align: center;
+        max-height: 100%;
+        overflow: auto;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        padding: 10px 18px 30px;
+        width: 100%;
+        background: radial-gradient(
+          ellipse 38% 60% at 50% 58%,
+          #16132eaa,
+          transparent
+        );
+      }
+      #intro > * {
+        flex-shrink: 0;
+      }
+      #gesture {
+        width: clamp(140px, 29vh, 258px);
+        height: clamp(105px, 22vh, 195px);
+        margin-bottom: 7px;
+      }
+      h1 {
+        font-size: clamp(32px, 4.2vw, 67px);
+        font-weight: 650;
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+        margin: 0;
+      }
+      h1 span {
+        background: linear-gradient(95deg, #b5a2ff, #f5acde);
+        background-clip: text;
+        color: transparent;
       }
       p {
+        margin: 0;
+      }
+      #intro p {
+        font-size: clamp(15px, 1.25vw, 19px);
+        color: #c5c1de;
+        max-width: 490px;
+        text-wrap: balance;
+        line-height: 1.6;
+        margin: 18px 0 28px;
+      }
+      #start {
+        font-size: 16px;
+        gap: 12px;
+        border-radius: 15px;
+        min-width: 204px;
+        padding: 16px 24px;
+        box-shadow: 0 5px 28px #9871ff33;
+      }
+      #start svg {
+        width: 22px;
+        height: 22px;
+      }
+      #manual {
+        font-weight: 500;
+        color: #d5cfee;
+        margin-top: 7px;
+      }
+      #manual svg {
+        width: 16px;
+      }
+      #privacy {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 7px;
+        color: #b7b1d0;
         font-size: 13px;
+        padding: 14px 0 25px;
       }
-      #help span {
-        display: none;
+      #privacy svg {
+        width: 15px;
       }
-    }
-  </style>
-  <header>
-    <svg
-      style="width: 33px; height: 33px; color: #c2a4ff; stroke-width: 2.6"
-      viewBox="0 0 32 32"
-    >
-      <path d="M3 13v6M9 7v18M15 2v28M21 10v12M27 6v20" /></svg
-    ><strong>Pluck</strong
-    ><button id="help" aria-label="How to play">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="10" />
-        <path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01" /></svg
-      ><span>How to play</span></button
-    ><button id="camera">
-      <svg viewBox="0 0 24 24">
-        <rect x="2" y="5" width="14" height="14" rx="3" />
-        <path d="M16 10l6-4v12l-6-4" /></svg
-      ><span id="statusText">Start camera</span>
-    </button>
-  </header>
-  <main>
-    <video muted playsinline></video><canvas></canvas>
-    <p id="hint" role="status"></p>
-  </main>
-  <footer>
-    <nav>
-      <button id="play" class="active">
-        <svg viewBox="0 0 24 24">
-          <path d="M8 18V5l12-2v13" />
-          <ellipse cx="5" cy="18" rx="3" ry="2.5" />
-          <ellipse cx="17" cy="16" rx="3" ry="2.5" /></svg
-        >Play
-      </button>
-      <button id="draw">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20zM15 5l4 4" /></svg
-        >Draw</button
-      ><i></i>
-      <select id="tone" aria-label="Instrument">
-        <option>Piano</option>
-        <option>Harp</option>
-        <option>Bell</option>
-      </select>
-      <svg viewBox="0 0 24 24">
-        <path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14" /></svg
-      ><input id="vol" type="range" aria-label="Volume" value="65" /><i></i>
-      <button id="reset" title="Restore eight strings" aria-label="Reset">
-        <svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8" /></svg>
-      </button>
-      <button id="clearAll" title="Clear strings" aria-label="Clear strings">
-        <svg viewBox="0 0 24 24">
-          <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
-        </svg>
-      </button>
-    </nav>
-  </footer>
-  <dialog id="guide">
-    <h2>How to play</h2>
-    <b>With your camera</b><br />Allow camera access and show one hand. Pinch
-    your thumb and index finger, move, then release to draw. Sweep your open
-    fingertips across strings to play. Video stays on this device.<br /><br /><b
-      >With touch or mouse</b
-    ><br />Select Draw and drag to make a string. Switch to Play and tap or
-    swipe. Keys 1–8 also play the first eight strings.<br /><br />Shorter drawn
-    strings sound higher. Use the trash icon to start fresh or the circular
-    arrow to restore the scale.<br /><br /><button
-      class="active"
-      onclick="guide.close()"
-    >
-      Got it
-    </button>
-  </dialog>
-  <script>
-    const c = document.querySelector("canvas"),
-      v = document.querySelector("video"),
-      g = c.getContext("2d"),
-      colors = [
-        "#ff749c",
-        "#ffa171",
-        "#ffda74",
-        "#71efb8",
-        "#60e5ff",
-        "#739fff",
-        "#b48aff",
-        "#ff86df",
-      ],
-      names = ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"];
-    let W,
-      H,
-      bg,
-      strings = [],
-      draft,
-      prev = {},
-      drawing = false,
-      ctx,
-      master,
-      stream,
-      model,
-      points = [],
-      last = -1;
-    function resize() {
-      W = c.clientWidth;
-      H = c.clientHeight;
-      let d = Math.min(devicePixelRatio, 2);
-      c.width = W * d;
-      c.height = H * d;
-      g.scale(d, d);
-      bg = document.createElement("canvas");
-      bg.width = c.width;
-      bg.height = c.height;
-      let b = bg.getContext("2d");
-      b.scale(d, d);
-      for (let j = 0; j < 650; j++) {
-        b.fillStyle = "rgba(209,193,255," + Math.random() * 0.42 + ")";
-        b.fillRect(Math.random() * W, Math.random() * H, 1.4, 1.4);
+      #hint {
+        position: absolute;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #0e0d1ee6;
+        color: #f4f2ff;
+        border-radius: 16px;
+        border: 1px solid #ffffff26;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 16px;
+        max-width: 95%;
+        width: max-content;
+        text-align: center;
+        pointer-events: none;
       }
-      for (let j = 0; j < 54; j++) {
-        b.beginPath();
-        for (let x = 0; x <= W; x += 3) {
-          let u = x / W;
-          b.lineTo(
-            x,
-            H *
-              (0.71 +
-                0.09 * Math.sin(7 * u + j * 0.037) +
-                0.07 * Math.cos(12 * u - j * 0.029) +
-                j * 0.002),
-          );
+      #hint:before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--light, #cbb4ff);
+        box-shadow: 0 0 10px var(--light, #cbb4ff);
+        flex-shrink: 0;
+      }
+      footer {
+        justify-content: center;
+        padding: 12px 10px 22px;
+        flex-wrap: wrap;
+      }
+      nav {
+        background: #191927;
+        border: 1px solid #333346;
+        padding: 7px 10px;
+        border-radius: 18px;
+        gap: 6px;
+        box-shadow: 0 10px 40px #0005;
+      }
+      .group,
+      .tools {
+        gap: 3px;
+      }
+      .group + .group,
+      .tools {
+        border-left: 1px solid #ffffff20;
+        padding-left: 10px;
+      }
+      select {
+        padding: 10px 8px;
+      }
+      input {
+        accent-color: #bfaaff;
+        width: 105px;
+        margin: 0 14px 0 6px;
+        cursor: pointer;
+      }
+      option {
+        background: #191927;
+      }
+      #count {
+        font-size: 13px;
+        font-weight: 500;
+        color: #c7c3dd;
+        padding: 7px 11px;
+        border-radius: 20px;
+        background: #ffffff0c;
+      }
+      dialog {
+        background: #191927;
+        color: white;
+        border: 1px solid #41415c;
+        border-radius: 20px;
+        max-width: min(440px, 90vw);
+        padding: 28px;
+        line-height: 1.6;
+      }
+      dialog::backdrop {
+        background: #000b;
+      }
+      dialog p {
+        color: #cdc9e3;
+        margin: 6px 0 18px;
+      }
+      h2 {
+        margin: 0 0 16px;
+      }
+      @media (max-width: 750px) {
+        header {
+          height: 62px;
+          padding: 0 14px;
+          gap: 4px;
         }
-        b.strokeStyle = "rgba(148,115,255,.095)";
-        b.lineWidth = 0.7;
-        b.stroke();
+        .logo {
+          font-size: 22px;
+          gap: 7px;
+        }
+        .logo svg {
+          width: 28px;
+        }
+        #help span,
+        .tools span {
+          display: none;
+        }
+        button,
+        select {
+          padding: 10px;
+          font-size: 13px;
+          gap: 6px;
+        }
+        #intro {
+          padding-bottom: 12px;
+        }
+        #intro p {
+          margin: 14px auto 22px;
+          max-width: 340px;
+        }
+        #hint {
+          font-size: 13px;
+          top: 10px;
+          padding: 8px 12px;
+        }
+        nav {
+          flex-wrap: wrap;
+          justify-content: center;
+          max-width: 100%;
+          padding: 5px;
+          gap: 3px;
+        }
+        input {
+          width: 72px;
+          margin: 0 4px;
+        }
+        footer {
+          padding: 10px 4px;
+        }
+        #count {
+          font-size: 12px;
+          padding: 5px 7px;
+        }
+        #privacy {
+          padding: 9px 0 18px;
+          font-size: 12px;
+        }
       }
-    }
-    new ResizeObserver(resize).observe(c);
-    resize();
-    function mode(d) {
-      drawing = d;
-      draft = null;
-      prev = {};
-      draw.classList.toggle("active", d);
-      play.classList.toggle("active", !d);
-      hint.textContent = stream
-        ? "Pinch to draw · Sweep your fingertips to play"
-        : d
-          ? "Drag to draw a string · Shorter strings sound higher"
-          : "Tap or swipe across the strings to play";
-    }
-    reset.onclick = () => {
-      strings = names.map((_, n) => {
-        let x = 0.5 + (n - 3.5) * Math.min(0.109, 132 / W),
-          y = 0.15 + 0.025 * n;
-        return { a: [x, y], b: [x, 0.99 - y], n };
-      });
-      mode(false);
-    };
-    reset.onclick();
-    clearAll.onclick = () => {
-      strings = [];
-      mode(true);
-    };
-    play.onclick = () => mode(false);
-    draw.onclick = () => mode(true);
-    help.onclick = () => guide.showModal();
-    function sound() {
-      if (!ctx) {
-        ctx = new AudioContext();
-        master = ctx.createGain();
-        master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
-        vol.oninput();
+      @media (max-width: 560px) {
+        #pointerModes {
+          width: 100%;
+          justify-content: center;
+        }
+        #pointerModes + .group {
+          border: none;
+          padding-left: 0;
+        }
+        #pointerModes button {
+          padding: 8px 19px;
+        }
+        #count {
+          font-size: 0;
+          background: none;
+          padding: 0;
+        }
+        #count::before {
+          content: attr(data-total);
+          font-size: 13px;
+        }
       }
-      ctx.resume();
-    }
-    vol.oninput = () => {
-      if (master) master.gain.value = vol.value / 100;
-    };
-    function strike(s) {
-      if (!s || performance.now() - s.t < 115) return;
-      s.t = performance.now();
-      sound();
-      let f = 261.626 * 2 ** ([0, 2, 4, 5, 7, 9, 11, 12][s.n] / 12),
-        t = ctx.currentTime,
-        k = tone.selectedIndex;
-      [
-        [1, 1.003, 2.002, 3.01, 4.03],
-        [1, 2, 3, 5],
-        [1, 2.71, 4.12],
-      ][k].forEach((r, i) => {
-        let o = ctx.createOscillator(),
-          a = ctx.createGain(),
-          end = t + [2.6, 1.7, 4][k] / (1 + i * 0.38);
-        o.frequency.value = f * r;
-        a.gain.setValueAtTime(0, t);
-        a.gain.linearRampToValueAtTime(0.24 / (1 + i * 1.4), t + 0.006);
-        a.gain.exponentialRampToValueAtTime(0.0001, end);
-        o.connect(a).connect(master);
-        o.start();
-        o.stop(end);
-      });
-    }
-    function dot([x, y], r, color) {
-      g.fillStyle = color;
-      g.beginPath();
-      g.arc(x * W, y * H, r, 0, 7);
-      g.fill();
-    }
-    function frame() {
-      g.drawImage(bg, 0, 0, W, H);
-      for (let s of [...strings, ...(draft ? [draft] : [])]) {
-        let { a, b, n } = s,
+      @media (max-height: 570px) {
+        header {
+          height: 50px;
+        }
+        #gesture,
+        #privacy {
+          display: none;
+        }
+        #intro p {
+          margin: 10px auto 12px;
+        }
+        #intro {
+          padding: 8px;
+        }
+        h1 {
+          font-size: 30px;
+        }
+        footer {
+          padding: 4px;
+        }
+        nav {
+          padding: 3px;
+        }
+        button,
+        #start,
+        select {
+          padding: 8px 12px;
+        }
+        #hint {
+          top: 4px;
+          padding: 6px 10px;
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand">
+              <stop stop-color="#ad94ff" />
+              <stop offset="1" stop-color="#ffafdb" />
+            </linearGradient>
+          </defs>
+          <path
+            stroke="url(#brand)"
+            d="M3 14v8M9 8v20M15 3v30M21 11v14M27 7v22M33 15v6"
+          /></svg
+        >Pluck
+      </div>
+      <span id="count" hidden></span>
+      <button id="help" aria-label="How to play">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01" /></svg
+        ><span>How to play</span>
+      </button>
+      <button id="camera" class="primary" hidden>
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="5" width="14" height="14" rx="3" />
+          <path d="M16 10l6-4v12l-6-4" /></svg
+        ><span id="statusText">Start camera</span>
+      </button>
+    </header>
+    <main>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div id="stage" hidden>
+        <video muted playsinline hidden></video
+        ><canvas id="board" aria-label="Draw and play your strings"></canvas>
+      </div>
+      <section id="intro">
+        <svg id="gesture" viewBox="0 0 240 180" aria-hidden="true">
+          <defs>
+            <linearGradient id="handLine" x1="0" y1="0" x2=".8" y2="1">
+              <stop stop-color="#fff1ff" />
+              <stop offset=".48" stop-color="#d3baff" />
+              <stop offset="1" stop-color="#9782ff" />
+            </linearGradient>
+            <linearGradient id="tint" x2=".3" y2="1">
+              <stop stop-color="#c899ff" stop-opacity=".34" />
+              <stop offset="1" stop-color="#9071ff" stop-opacity=".03" />
+            </linearGradient>
+            <radialGradient id="halo">
+              <stop stop-color="#ffe9fa" />
+              <stop offset=".15" stop-color="#ff90d6" stop-opacity=".85" />
+              <stop offset="1" stop-color="#9966ff" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g
+            transform="rotate(-17 120 96)"
+            stroke="url(#handLine)"
+            stroke-width="3.4"
+          >
+            <path
+              fill="url(#tint)"
+              d="M104 158c-6-13-17-22-26-33L57 97c-8-11 2-20 12-16 8 3 18 12 26 18l-8-37c-2-11 3-20 13-23l24-6c12-3 17 14 5 19l-20 8 4 26 1-13c1-12 17-14 21-4 5-10 20-8 21 4 5-6 18-4 19 7l1 22c1 16-6 29-7 45"
+            />
+            <path
+              d="M135 69l1 20m20-16 1 18M95 99q15 9 16 24"
+              stroke="#d5baff"
+            />
+          </g>
+          <circle cx="107" cy="33" r="33" fill="url(#halo)" stroke="none" />
+          <circle cx="107" cy="33" r="5.5" stroke="none" fill="#fff" />
+          <circle cx="107" cy="33" r="16" stroke="#ffb9ee" stroke-width="1.3" />
+          <g stroke="#d5c1ff" stroke-width="2">
+            <path
+              d="M49 42v14m-7-7h14M189 26v10m-5-5h10M211 94v10m-5-5h10M38 130v7m-3.5-3.5h7"
+            />
+          </g>
+        </svg>
+        <h1>Draw strings <span>in the air</span></h1>
+        <p id="introText" role="status">
+          Pinch with both hands and pull apart. Release, then swipe across your
+          string to play.
+        </p>
+        <button class="primary" id="start">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="5" width="14" height="14" rx="3" />
+            <path d="M16 10l6-4v12l-6-4" /></svg
+          ><span id="startText">Start camera</span>
+        </button>
+        <button id="manual">
+          <svg viewBox="0 0 24 24"><path d="M4 3l16 9-8 1-4 7z" /></svg>Use
+          mouse or touch
+        </button>
+      </section>
+      <p id="hint" role="status" hidden></p>
+    </main>
+    <p id="privacy">
+      <svg viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="3" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" /></svg
+      >Camera video stays on your device
+    </p>
+    <footer hidden>
+      <nav aria-label="String controls">
+        <div class="group" id="pointerModes">
+          <button id="draw">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20zM15 5l4 4"
+              /></svg
+            >Draw
+          </button>
+          <button id="play">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 18V5l12-2v13" />
+              <ellipse cx="5" cy="18" rx="3" ry="2.5" />
+              <ellipse cx="17" cy="16" rx="3" ry="2.5" /></svg
+            >Play
+          </button>
+        </div>
+        <div class="group">
+          <select id="tone" aria-label="Instrument">
+            <option>Piano</option>
+            <option>Harp</option>
+            <option>Bell</option>
+          </select>
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14" />
+          </svg>
+          <input id="vol" type="range" aria-label="Volume" value="65" />
+        </div>
+        <div class="tools">
+          <button
+            id="undo"
+            aria-label="Undo last string"
+            title="Undo last string"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M9 5l-6 6 6 6M4 11h10a6 6 0 0 1 6 6v2" /></svg
+            ><span>Undo</span>
+          </button>
+          <button
+            id="clearAll"
+            aria-label="Clear strings"
+            title="Clear strings"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" /></svg
+            ><span>Clear</span>
+          </button>
+        </div>
+      </nav>
+    </footer>
+    <dialog id="guide">
+      <h2>How to play</h2>
+      <b>1. Show both hands</b>
+      <p>
+        Start the camera and allow access. Face your palms toward it in good
+        light. Watch for the dots on your fingertips.
+      </p>
+      <b>2. Pinch and draw</b>
+      <p>
+        Touch thumb to index finger on each hand. Pull your hands apart, then
+        let go to set the string. Pinch again with both hands to draw more.
+      </p>
+      <b>3. Pluck a string</b>
+      <p>
+        Swipe a fingertip across the line. Pinch one end and move it to change
+        pitch while you play. Shorter strings sound higher. Hold an open palm at
+        the left edge for 1.5 seconds to clear.
+      </p>
+      <b>Using touch or a mouse?</b>
+      <p>
+        With the camera off, choose Draw and drag. Release to switch to Play,
+        then tap or swipe. Keys 1–8 play the first eight strings you draw.
+      </p>
+      <button class="primary" onclick="guide.close()">Got it</button>
+    </dialog>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const c = $("board"),
+        g = c.getContext("2d"),
+        v = document.querySelector("video"),
+        main = document.querySelector("main"),
+        bar = document.querySelector("footer"),
+        tone = $("tone"),
+        vol = $("vol"),
+        stage = $("stage"),
+        intro = $("intro"),
+        camera = $("camera"),
+        hint = $("hint"),
+        guide = $("guide");
+      const colors = [
+          "#ff749c",
+          "#ffa171",
+          "#ffda74",
+          "#71efb8",
+          "#60e5ff",
+          "#739fff",
+          "#b48aff",
+          "#ff86df",
+        ],
+        names = "C C♯ D D♯ E F F♯ G G♯ A A♯ B".split(" ");
+      const strings = [],
+        prev = new Map(),
+        hands = [{}, {}],
+        fingers = [8, 12, 16, 20, 4];
+      let visible = [],
+        backup = [],
+        clearTime = null;
+      let W = 0,
+        H = 0,
+        draft = null,
+        drawing = true,
+        ctx,
+        master,
+        stream,
+        model,
+        last = -1,
+        session = 0,
+        pending = false,
+        notice = "",
+        noticeUntil = 0;
+      function resize() {
+        const w = main.clientWidth,
+          h = main.clientHeight,
+          d = Math.min(devicePixelRatio, 2);
+        const aspect =
+          stream && v.videoWidth ? v.videoWidth / v.videoHeight : w / h;
+        W = Math.max(1, Math.round(Math.min(w, h * aspect)));
+        H = Math.max(1, Math.round(Math.min(h, w / aspect)));
+        stage.style.width = W + "px";
+        stage.style.height = H + "px";
+        c.width = W * d;
+        c.height = H * d;
+        g.scale(d, d);
+        const sky = $("sky"),
+          b = sky.getContext("2d");
+        sky.width = w * d;
+        sky.height = h * d;
+        b.scale(d, d);
+        let seed = 34;
+        const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        for (let i = 0; i < (w * h) / 1250; i++) {
+          let r = random() ** 4 * 1.5 + 0.4;
+          b.fillStyle = "rgba(204,190,255," + (random() * 0.5 + 0.1) + ")";
+          b.fillRect(random() * w, random() * h, r, r);
+        }
+        const wave = b.createLinearGradient(0, 0, w, 0);
+        wave.addColorStop(0, "#926bff80");
+        wave.addColorStop(0.38, "#8260fa08");
+        wave.addColorStop(0.62, "#b964fe08");
+        wave.addColorStop(1, "#ce88f699");
+        b.fillStyle = wave;
+        for (let j = 0; j < 60; j++) {
+          for (let x = 0; x <= w; x += 4) {
+            let u = x / w;
+            const y =
+              h *
+              (0.66 +
+                0.105 * Math.sin(9 * u + j * 0.04) +
+                0.083 * Math.cos(13 * u - j * 0.018) +
+                j * 0.003);
+            b.fillRect(x, y, 1.35, 1.35);
+          }
+        }
+      }
+      new ResizeObserver(resize).observe(main);
+      v.onresize = resize;
+      resize();
+      function updateHint() {
+        let message,
+          light = "#cbb4ff";
+        if (performance.now() < noticeUntil) {
+          message = notice;
+          light = "#ffca90";
+        } else if (stream) {
+          const pinches = visible.filter((h) => h.closed);
+          light = visible.length ? "#74f4cb" : "#cbb4ff";
+          if (clearTime !== null) {
+            message =
+              "Move your palm to cancel clear · " +
+              Math.max(
+                0,
+                (1500 - performance.now() + clearTime) / 1000,
+              ).toFixed(1) +
+              "s";
+            light = "#ffca90";
+          } else if (draft) {
+            message = longEnough(draft)
+              ? "Open your fingers to set the string"
+              : "Pull your hands farther apart";
+            light = "#ff98d1";
+          } else if (visible.some((h) => h.grip))
+            message = "Move to tune · Pluck with your other hand";
+          else if (!visible.length || (!strings.length && visible.length < 2))
+            message = "Show both hands to the camera";
+          else if (pinches.length)
+            message = "Pinch with both hands to draw a string";
+          else if (strings.length)
+            message =
+              "Swipe to play · Pinch an end to tune · Pinch both hands to draw";
+          else
+            message =
+              "Touch thumb to index finger on each hand, then pull apart";
+        } else
+          message = drawing
+            ? "Drag to draw a string · Release to play"
+            : "Tap or swipe a string · Choose Draw to add another";
+        if (hint.textContent !== message) {
+          hint.textContent = message;
+          hint.style.setProperty("--light", light);
+        }
+      }
+      function info(message, ms = 2600) {
+        notice = message;
+        noticeUntil = performance.now() + ms;
+        updateHint();
+      }
+      function controls() {
+        $("count").textContent =
+          strings.length + (strings.length === 1 ? " string" : " strings");
+        $("count").dataset.total = strings.length;
+        $("undo").disabled = !strings.length && !backup.length;
+        $("clearAll").disabled = $("play").disabled = !strings.length;
+        $("draw").setAttribute("aria-pressed", drawing);
+        $("play").setAttribute("aria-pressed", !drawing);
+        $("pointerModes").hidden = !!stream;
+        c.style.cursor = !stream && drawing ? "crosshair" : "default";
+        updateHint();
+      }
+      function instrument() {
+        intro.hidden = $("privacy").hidden = true;
+        stage.hidden = false;
+        bar.hidden = hint.hidden = camera.hidden = $("count").hidden = false;
+        v.hidden = !stream;
+        camera.classList.toggle("live", !!stream);
+        $("statusText").textContent = stream ? "Stop camera" : "Start camera";
+        $("startText").textContent = "Start camera";
+        drawing = !strings.length;
+        noticeUntil = 0;
+        controls();
+        resize();
+      }
+      function resetGesture() {
+        visible = [];
+        hands[0] = {};
+        hands[1] = {};
+        clearTime = null;
+        draft = null;
+        prev.clear();
+        for (const s of strings) s.inside.clear();
+      }
+      function mode(d) {
+        resetGesture();
+        drawing = d;
+        noticeUntil = 0;
+        controls();
+      }
+      $("manual").onclick = () => {
+        if (pending) stopCamera();
+        else instrument();
+        sound();
+      };
+      $("undo").onclick = () => {
+        if (strings.length) strings.pop();
+        else strings.push(...backup.splice(0));
+        mode(!strings.length);
+      };
+      $("clearAll").onclick = () => {
+        backup = strings.splice(0);
+        mode(true);
+      };
+      $("play").onclick = () => mode(false);
+      $("draw").onclick = () => mode(true);
+      $("help").onclick = () => {
+        resetGesture();
+        guide.showModal();
+      };
+      function sound() {
+        if (!ctx) {
+          ctx = new AudioContext();
+          master = ctx.createGain();
+          master
+            .connect(ctx.createDynamicsCompressor())
+            .connect(ctx.destination);
+          vol.oninput();
+        }
+        ctx.resume();
+      }
+      vol.oninput = () => {
+        if (master) master.gain.value = vol.value / 100;
+      };
+      function strike(s) {
+        if (!s || performance.now() - s.t < 115) return;
+        s.t = performance.now();
+        sound();
+        let f = s.freq,
+          t = ctx.currentTime,
+          k = tone.selectedIndex;
+        [
+          [1, 1.003, 2.002, 3.01, 4.03],
+          [1, 2, 3, 5],
+          [1, 2.71, 4.12],
+        ][k].forEach((r, i) => {
+          let o = ctx.createOscillator(),
+            a = ctx.createGain(),
+            end = t + [2.6, 1.7, 4][k] / (1 + i * 0.38);
+          o.frequency.value = f * r;
+          (s.voices ??= new Map()).set(o, r);
+          o.onended = () => s.voices.delete(o);
+          a.gain.setValueAtTime(0, t);
+          a.gain.linearRampToValueAtTime(0.24 / (1 + i * 1.4), t + 0.006);
+          a.gain.exponentialRampToValueAtTime(0.0001, end);
+          o.connect(a).connect(master);
+          o.start();
+          o.stop(end);
+        });
+      }
+      function dot([x, y], r, color) {
+        g.fillStyle = color;
+        g.beginPath();
+        g.arc(x * W, y * H, r, 0, 2 * Math.PI);
+        g.fill();
+      }
+      function paintString(s, preview) {
+        const { a, b, n } = s,
           col = colors[n],
-          t = performance.now() - s.t || 0,
+          t = performance.now() - s.t,
           amp = s.t ? Math.exp(-t / 340) : 0,
-          z = amp * 24 * Math.sin(t * 0.061),
+          z = amp * 32 * Math.sin(t * 0.061),
           angle = Math.atan2((b[1] - a[1]) * H, (b[0] - a[0]) * W);
+        g.save();
         g.beginPath();
         g.moveTo(a[0] * W, a[1] * H);
         g.quadraticCurveTo(
@@ -389,177 +880,442 @@
           b[0] * W,
           b[1] * H,
         );
+        g.lineCap = "round";
+        g.shadowColor = "#0b0a19";
+        g.shadowBlur = 5;
+        g.strokeStyle = "#0a081c80";
+        g.lineWidth = 5 + amp * 3;
+        g.stroke();
         g.shadowColor = col;
-        g.shadowBlur = 13;
-        g.strokeStyle = col + "33";
+        g.shadowBlur = 14;
+        g.strokeStyle = col + "70";
         g.lineWidth = 7;
         g.stroke();
         g.strokeStyle = col;
-        g.lineWidth = 2 + amp * 3;
+        g.lineWidth = 2.6 + amp * 3;
         g.stroke();
-        for (let p of [a, b]) {
-          dot(p, 11 + amp * 6, col + "30");
-          dot(p, 5 + amp * 3, col);
-          dot(p, 2, "white");
+        for (const p of [a, b]) {
+          dot(p, 11 + amp * 6, col + "45");
+          dot(p, 6, col);
+          dot(p, 2.7, "white");
         }
-        g.shadowBlur = 0;
-        g.fillStyle = col;
-        g.textAlign = "center";
-        g.font = "600 14px system-ui";
-        g.fillText(
-          names[n],
-          Math.max(13, Math.min(W - 13, b[0] * W)),
-          Math.min(H - 6, b[1] * H + 35),
+        if (!preview || longEnough(s)) {
+          g.shadowBlur = 0;
+          g.fillStyle = "#0e0d20e0";
+          g.textAlign = "center";
+          g.font = "600 13px system-ui";
+          const x = Math.max(20, Math.min(W - 20, b[0] * W)),
+            y = Math.max(
+              14,
+              Math.min(H - 14, b[1] * H + (b[1] > 0.5 ? -30 : 30)),
+            );
+          g.beginPath();
+          g.roundRect(x - 20, y - 11, 40, 22, 8);
+          g.fill();
+          g.fillStyle = col;
+          g.fillText(s.note, x, y + 4.5);
+        }
+        g.restore();
+      }
+      function frame() {
+        if (intro.hidden) {
+          // Wipe the transparent layer without touching the mirrored video below it.
+          g.clearRect(0, 0, W, H);
+          for (const h of visible) paintHand(h);
+          for (const s of strings) paintString(s, false);
+          if (draft) paintString(draft, true);
+          updateHint();
+        }
+        requestAnimationFrame(frame);
+      }
+      frame();
+      function span(s) {
+        return Math.hypot((s.a[0] - s.b[0]) * W, (s.a[1] - s.b[1]) * H);
+      }
+      function longEnough(s) {
+        return span(s) >= Math.max(20, 0.06 * W);
+      }
+      function tune(s) {
+        const midi = Math.max(
+          43,
+          Math.min(
+            88,
+            Math.round(69 + 12 * Math.log2((0.34 * W) / Math.max(1, span(s)))),
+          ),
+        );
+        if (midi === s.midi) return;
+        s.midi = midi;
+        s.note = names[midi % 12] + (Math.floor(midi / 12) - 1);
+        s.freq = 440 * 2 ** ((midi - 69) / 12);
+        s.voices?.forEach((ratio, o) =>
+          o.frequency.setTargetAtTime(s.freq * ratio, ctx.currentTime, 0.018),
         );
       }
-      for (let p of points) {
-        dot(p, 12, "#ffffff44");
-        dot(p, 5, "white");
+      function stretch(p, id, a) {
+        if (!draft)
+          draft = {
+            id,
+            a: a || p,
+            inside: new Set(),
+            n: strings.length % colors.length,
+          };
+        if (draft.id !== id) return;
+        if (a) draft.a = a;
+        draft.b = p;
+        tune(draft);
       }
-      requestAnimationFrame(frame);
-    }
-    frame();
-    function move(p, id, make) {
-      if (make) {
-        if (!draft) draft = { a: p, id };
-        if (draft.id === id) {
-          draft.b = p;
-          draft.n = Math.max(
-            0,
-            Math.round(
-              7 - 8 * Math.hypot(p[0] - draft.a[0], p[1] - draft.a[1]),
-            ),
-          );
-        }
-        return;
-      }
-      let q = prev[id] || p;
-      prev[id] = p;
-      for (let s of strings) {
-        let { a, b } = s,
-          x = (b[0] - a[0]) * W,
-          y = (b[1] - a[1]) * H,
-          l = Math.hypot(x, y);
-        function dist(r) {
-          return ((r[0] - a[0]) * W * y - (r[1] - a[1]) * H * x) / l;
-        }
-        let m = dist(p),
-          h = dist(q),
-          u = m * h < 0 ? h / (h - m) : 1;
-        let along =
-          (((p[0] - q[0]) * u + q[0] - a[0]) * W * x +
-            ((p[1] - q[1]) * u + q[1] - a[1]) * H * y) /
-          l;
-        if (
-          along >= -9 &&
-          along <= l + 9 &&
-          (m * h < 0 || (Math.abs(m) < 10 && !s.inside?.[id]))
-        )
-          strike(s);
-        (s.inside ??= {})[id] = Math.abs(m) < 14;
-      }
-    }
-    function end(id) {
-      delete prev[id];
-      for (let s of strings) delete s.inside?.[id];
-      if (draft?.id === id) {
-        let { a, b } = draft;
-        if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 0.05) {
+      function release(id) {
+        if (draft?.id !== id) return;
+        if (longEnough(draft)) {
           strings.push(draft);
+          backup = [];
           strike(draft);
-        }
+          drawing = false;
+          noticeUntil = 0;
+        } else info("Move a little farther before releasing", 1600);
         draft = null;
+        controls();
       }
-    }
-    c.onpointerdown = (e) => {
-      sound();
-      c.setPointerCapture(e.pointerId);
-      c.onpointermove(e);
-    };
-    c.onpointermove = (e) => {
-      if (c.hasPointerCapture(e.pointerId))
-        move([e.offsetX / W, e.offsetY / H], e.pointerId, drawing);
-    };
-    c.onlostpointercapture = (e) => end(e.pointerId);
-    onkeydown = (e) => {
-      if (!e.repeat && /^[1-8]$/.test(e.key)) strike(strings[e.key - 1]);
-    };
-    let pinch = false;
-    function stop() {
-      stream?.getTracks().forEach((t) => t.stop());
-      stream = v.srcObject = null;
-      points = [];
-      pinch = false;
-      last = -1;
-      statusText.textContent = "Start camera";
-      mode(false);
-    }
-    function track() {
-      if (!stream) return;
-      if (v.readyState >= 2 && last !== v.currentTime) {
-        last = v.currentTime;
-        const hand = model.detectForVideo(v, performance.now()).landmarks[0];
-        if (hand) {
-          let distance = (i, j) =>
-            Math.hypot(
-              (hand[i].x - hand[j].x) * v.videoWidth,
-              (hand[i].y - hand[j].y) * v.videoHeight,
-            );
-          let closed = distance(4, 8) < distance(5, 17) * (pinch ? 0.52 : 0.31);
-          points = [8, 12, 16, 20, 4].map((i) => [1 - hand[i].x, hand[i].y]);
-          if (closed) {
-            if (!pinch) points.forEach((_, i) => end("f" + i));
-            move(points[0], "hand", true);
-          } else if (pinch) end("hand");
-          else points.forEach((p, i) => move(p, "f" + i, false));
-          pinch = closed;
-        } else {
-          points = [];
-          pinch = false;
-          if (draft?.id === "hand") draft = null;
-          for (let i = 0; i < 5; i++) end("f" + i);
+      function forget(id) {
+        prev.delete(id);
+        for (const s of strings) s.inside.delete(id);
+      }
+      function pluck(p, id, byHand = false) {
+        const q = prev.get(id);
+        prev.set(id, p);
+        for (const s of strings) {
+          const { a, b } = s,
+            x = (b[0] - a[0]) * W,
+            y = (b[1] - a[1]) * H,
+            len = Math.hypot(x, y);
+          if (!len) continue;
+          const dist = (r) =>
+            ((r[0] - a[0]) * W * y - (r[1] - a[1]) * H * x) / len;
+          const along = (r) =>
+            ((r[0] - a[0]) * W * x + (r[1] - a[1]) * H * y) / len;
+          let m = dist(p),
+            h = q ? dist(q) : m,
+            u = m * h < 0 ? h / (h - m) : 1;
+          const pos = q ? along(q) * (1 - u) + along(p) * u : along(p);
+          // A fast sweep may cross the entire string between camera frames.
+          // Keep a wider exit zone so one hovering finger cannot retrigger the note.
+          let near =
+            pos >= -9 && pos <= len + 9 && (m * h < 0 || Math.abs(m) < 10);
+          if (near && !s.inside.has(id)) {
+            if (q || !byHand) strike(s);
+            s.inside.add(id);
+          }
+          if (Math.abs(m) > 18 || along(p) < -18 || along(p) > len + 18)
+            s.inside.delete(id);
         }
       }
-      requestAnimationFrame(track);
-    }
-    camera.onclick = async () => {
-      if (stream) return stop();
-      sound();
-      camera.disabled = true;
-      statusText.textContent = "Starting…";
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: "user" },
-          audio: false,
+      const pointer = (e) => [
+        Math.max(0, Math.min(1, e.offsetX / W)),
+        Math.max(0, Math.min(1, e.offsetY / H)),
+      ];
+      c.onpointerdown = (e) => {
+        if (!intro.hidden || pending) return;
+        sound();
+        c.setPointerCapture(e.pointerId);
+        if (drawing && !stream) stretch(pointer(e), e.pointerId);
+        else pluck(pointer(e), e.pointerId);
+      };
+      c.onpointermove = (e) => {
+        if (!c.hasPointerCapture(e.pointerId)) return;
+        if (drawing && !stream) stretch(pointer(e), e.pointerId);
+        else pluck(pointer(e), e.pointerId);
+      };
+      c.onpointerup = (e) => {
+        if (draft?.id === e.pointerId) {
+          stretch(pointer(e), e.pointerId);
+          release(e.pointerId);
+        }
+        forget(e.pointerId);
+      };
+      c.onlostpointercapture = (e) => {
+        if (draft?.id === e.pointerId) draft = null;
+        forget(e.pointerId);
+      };
+      onkeydown = (e) => {
+        if (!guide.open && !e.repeat && /^[1-8]$/.test(e.key))
+          strike(strings[e.key - 1]);
+      };
+      function paintHand(h) {
+        const pts = h.pts;
+        g.save();
+        g.lineWidth = Math.max(1.4, W * 0.0025);
+        g.strokeStyle = "#ff504bee";
+        g.shadowColor = "#1d0915";
+        g.shadowBlur = 3;
+        g.beginPath();
+        for (const chain of [
+          [0, 1, 2, 3, 4],
+          [0, 5, 6, 7, 8],
+          [5, 9, 10, 11, 12],
+          [9, 13, 14, 15, 16],
+          [13, 17, 18, 19, 20],
+          [17, 0],
+        ]) {
+          chain.forEach((i, j) => {
+            const [x, y] = pts[i];
+            if (j) g.lineTo(x * W, y * H);
+            else g.moveTo(x * W, y * H);
+          });
+        }
+        g.stroke();
+        g.shadowBlur = 0;
+        pts.forEach((p, i) =>
+          dot(
+            p,
+            Math.max(2, W * 0.003) + (fingers.includes(i) ? 2 : 0),
+            "#94ff8e",
+          ),
+        );
+        if (h.closed) {
+          dot(h.mid, 14, "#ffccf350");
+          dot(h.mid, 5, "white");
+        }
+        g.restore();
+      }
+      function distance(a, b) {
+        return Math.hypot((a[0] - b[0]) * W, (a[1] - b[1]) * H);
+      }
+      function onHands(landmarks, now) {
+        const rows = landmarks.map((row) => row.map(({ x, y }) => [1 - x, y]));
+        // Match wrists by proximity when the model reorders its results.
+        hands.forEach((h, i) => {
+          if (h.missing && now - h.last > 300) {
+            if (h.closed) draft = null;
+            hands[i] = {};
+          }
         });
-        v.srcObject = stream;
-        await v.play();
-        if (!model) {
-          const { FilesetResolver, HandLandmarker } =
-            await import("./package/vision_bundle.mjs");
-          model = await HandLandmarker.createFromOptions(
-            await FilesetResolver.forVisionTasks("./package/wasm"),
-            {
-              baseOptions: { modelAssetPath: "./hand.task" },
-              runningMode: "VIDEO",
-              numHands: 1,
-            },
+        const cost = (i, j) =>
+          !rows[j]
+            ? 0
+            : hands[i].pts
+              ? distance(rows[j][0], hands[i].pts[0])
+              : W + H;
+        const order =
+          cost(0, 0) + cost(1, 1) <= cost(1, 0) + cost(0, 1) ? [0, 1] : [1, 0];
+        visible = [];
+        for (const [j, pts] of rows.entries()) {
+          const i = order[j],
+            h = hands[i];
+          h.last = now;
+          h.pts = pts;
+          h.slot = i;
+          const scale = Math.max(
+            distance(pts[5], pts[17]),
+            0.85 * distance(pts[0], pts[9]),
+            1,
           );
+          h.closed =
+            distance(pts[4], pts[8]) < scale * (h.closed ? 0.54 : 0.34);
+          const mid = pts[4].map((p, k) => (p + pts[8][k]) / 2);
+          h.mid = h.grip ? mid.map((p, k) => p * 0.72 + h.mid[k] * 0.28) : mid;
+          if (!h.closed) {
+            h.blocked = false;
+            h.grip = null;
+          }
+          visible.push(h);
         }
-        statusText.textContent = "Stop camera";
-        mode(false);
-        track();
-      } catch (e) {
-        console.error(e);
-        let failed = !!stream;
-        stop();
-        hint.textContent = failed
-          ? "Tracking failed to load. Try again or play by touch."
-          : "Allow camera access on HTTPS or localhost, or play by touch.";
-      } finally {
-        camera.disabled = false;
+        hands.forEach((h, i) => {
+          h.missing = !visible.includes(h);
+          if (h.missing || h.closed)
+            for (const k of fingers) forget("f" + i + "-" + k);
+        });
+        const pinches = visible.filter((h) => h.closed && !h.blocked);
+        const palm = visible.some(
+          (h) =>
+            !h.closed &&
+            h.pts[9][0] < 0.23 &&
+            fingers
+              .slice(0, 4)
+              .every(
+                (k) =>
+                  h.pts[k][1] < h.pts[k - 2][1] &&
+                  h.pts[k - 2][1] < h.pts[k - 3][1],
+              ),
+        );
+        if (palm && strings.length && !pinches.length && !draft) {
+          clearTime ??= now;
+          if (now - clearTime > 1500) {
+            $("clearAll").click();
+            info("Strings cleared · Undo to restore");
+            return;
+          }
+        } else clearTime = null;
+        if (draft) {
+          if (visible.some((h) => !h.closed)) {
+            release("both");
+            for (const h of hands) h.blocked = h.closed;
+            return;
+          }
+          if (pinches.length === 2) stretch(hands[1].mid, "both", hands[0].mid);
+          return;
+        }
+        if (pinches.length === 2 && !pinches.some((h) => h.grip)) {
+          stretch(hands[1].mid, "both", hands[0].mid);
+          noticeUntil = 0;
+          return;
+        }
+        for (const h of pinches) {
+          if (!h.grip) {
+            let radius = 0.052 * W;
+            for (const s of strings)
+              for (const k of ["a", "b"]) {
+                const d = distance(h.mid, s[k]);
+                if (d < radius) {
+                  h.grip = { s, k };
+                  radius = d;
+                }
+              }
+          }
+          if (h.grip) {
+            const { s, k } = h.grip;
+            if (distance(h.mid, s[k === "a" ? "b" : "a"]) > W * 0.055) {
+              s[k] = h.mid;
+              tune(s);
+            }
+          }
+        }
+        for (const h of visible)
+          if (!h.closed)
+            for (const k of fingers)
+              pluck(h.pts[k], "f" + h.slot + "-" + k, true);
       }
-    };
-    onpagehide = stop;
-  </script>
+      async function loadTracker() {
+        // TRACKER_START
+        const { FilesetResolver, HandLandmarker } =
+          await import("./package/vision_bundle.mjs");
+        const files = await FilesetResolver.forVisionTasks("./package/wasm");
+        const baseOptions = { modelAssetPath: "./hand.task" };
+        // TRACKER_END
+        return HandLandmarker.createFromOptions(files, {
+          baseOptions,
+          runningMode: "VIDEO",
+          numHands: 2,
+          minHandDetectionConfidence: 0.45,
+          minHandPresenceConfidence: 0.45,
+          minTrackingConfidence: 0.45,
+        });
+      }
+      function stopCamera() {
+        session++;
+        pending = false;
+        stream?.getTracks().forEach((t) => t.stop());
+        stream = v.srcObject = null;
+        last = -1;
+        resetGesture();
+        instrument();
+      }
+      function track(token) {
+        if (!stream || session !== token) return;
+        if (
+          v.readyState >= 2 &&
+          last !== v.currentTime &&
+          !guide.open &&
+          !document.hidden
+        ) {
+          last = v.currentTime;
+          try {
+            const now = performance.now();
+            onHands(model.detectForVideo(v, now).landmarks, now);
+          } catch (error) {
+            console.error(error);
+            stopCamera();
+            info("Tracking stopped. Start the camera again.", 6500);
+            return;
+          }
+        }
+        requestAnimationFrame(() => track(token));
+      }
+      function cameraError(e) {
+        if (!window.isSecureContext || !navigator.mediaDevices)
+          return "Open Pluck in a new browser tab over HTTPS, or download Pluck.html and open it in Chrome.";
+        if (
+          document.permissionsPolicy?.allowsFeature("camera") === false ||
+          document.featurePolicy?.allowsFeature("camera") === false
+        )
+          return "This preview blocks camera access. Open the app in a separate browser tab or download Pluck.html.";
+        if (e.name === "NotAllowedError")
+          return "Camera access is blocked. Allow Camera in your browser’s site settings and try again.";
+        if (e.name === "NotFoundError")
+          return "No camera found. Connect a webcam or use mouse or touch.";
+        if (e.name === "NotReadableError")
+          return "Camera busy. Close other apps using your camera and try again.";
+        return "Hand tracking could not start. Try the latest Chrome or use mouse or touch.";
+      }
+      let loading;
+      async function startCamera() {
+        if (stream || pending) return stopCamera();
+        sound();
+        resetGesture();
+        pending = true;
+        const token = ++session;
+        $("startText").textContent = $("statusText").textContent = "Cancel";
+        $("introText").textContent =
+          "Allow camera access in your browser. No microphone is needed.";
+        info("Allow camera access in your browser", 60000);
+        try {
+          const acquired = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: "user",
+              width: { ideal: 1280 },
+              height: { ideal: 720 },
+            },
+            audio: false,
+          });
+          if (token !== session) {
+            acquired.getTracks().forEach((t) => t.stop());
+            return;
+          }
+          stream = acquired;
+          stream.getVideoTracks()[0].onended = () => {
+            if (token === session) {
+              stopCamera();
+              info("Camera disconnected", 5000);
+            }
+          };
+          v.srcObject = stream;
+          $("introText").textContent = "Starting two-hand tracking…";
+          info("Starting two-hand tracking…", 60000);
+          await v.play();
+          if (token !== session) return;
+          loading ??= loadTracker().catch((e) => {
+            loading = null;
+            throw e;
+          });
+          model = await loading;
+          if (token !== session) return;
+          pending = false;
+          instrument();
+          track(token);
+        } catch (e) {
+          if (token !== session) return;
+          const inIntro = !intro.hidden;
+          const message = cameraError(e);
+          stopCamera();
+          if (inIntro) {
+            intro.hidden = $("privacy").hidden = false;
+            bar.hidden =
+              hint.hidden =
+              camera.hidden =
+              $("count").hidden =
+              stage.hidden =
+                true;
+            $("introText").textContent = message;
+            $("startText").textContent = "Try again";
+          } else info(message, 12000);
+        }
+      }
+      camera.onclick = $("start").onclick = startCamera;
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) resetGesture();
+      });
+      onpagehide = () => {
+        if (stream || pending) stopCamera();
+      };
+    </script>
+  </body>
 </html>

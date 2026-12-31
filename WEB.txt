@@ -1,0 +1,14 @@
+Browser version
+
+From this directory run python -m http.server 3000 --bind 127.0.0.1
+and open http://localhost:3000 in a modern browser. Choose Start camera and
+allow camera access. The gestures are described in README.txt. For mouse or
+touch input choose Use mouse or touch, drag and release, then swipe to play.
+Select Draw to create additional strings. Use keys 1 through 8 to play the
+first eight strings you create. No strings are added automatically.
+
+To build a one-file offline copy in the parent directory run python build.py.
+Open the resulting Pluck.html directly in a current browser with camera
+permissions. If local file permissions block the camera, use localhost above.
+
+Includes MediaPipe Tasks Vision 0.10.21 and Hand Landmarker float16 v1.
